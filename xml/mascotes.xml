@@ -482,7 +482,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="adopted-1" sexe="mascle" tipus-de-cabell="curt">
+  <mascota id-mascota="adopted-1" sexe="femella" tipus-de-cabell="curt">
     <xip-mascota>981098199000001</xip-mascota>
     <data-naixement>2021-05-14</data-naixement>
     <te-pedigri>false</te-pedigri>

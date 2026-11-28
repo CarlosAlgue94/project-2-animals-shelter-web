@@ -7,62 +7,52 @@ document.addEventListener("DOMContentLoaded", async () => {
     const lang = document.documentElement.lang || "en";
     const isRoot = lang === "en";
     const xmlPath = isRoot ? "xml/mascotes.xml" : "../xml/mascotes.xml";
+    const xslPath = isRoot ? "xml/mascotes.xsl" : "../xml/mascotes.xsl";
     const imgPrefix = isRoot ? "assets/img/" : "../assets/img/";
-    const currentYear = 2026;
-
-    const labels = {
-        en: { species: "Species", dog: "Dog", cat: "Cat", sex: "Sex", male: "Male", female: "Female", age: "Age", under1: "Under 1 year", year1: "1 year", years: "years", weight: "Weight", color: "Color", ask: "Ask about" },
-        ca: { species: "Espècie", dog: "Gos", cat: "Gat", sex: "Sexe", male: "Mascle", female: "Femella", age: "Edat", under1: "Menys d'1 any", year1: "1 any", years: "anys", weight: "Pes", color: "Color", ask: "Pregunta per" },
-        es: { species: "Especie", dog: "Perro", cat: "Gato", sex: "Sexo", male: "Macho", female: "Hembra", age: "Edad", under1: "Menos de 1 año", year1: "1 año", years: "años", weight: "Peso", color: "Color", ask: "Pregunta por" }
-    }[lang] || {};
 
     try {
-        const res = await fetch(xmlPath);
-        if (!res.ok) throw new Error("Error cargando mascotes.xml");
+        const [xmlRes, xslRes] = await Promise.all([
+            fetch(xmlPath),
+            fetch(xslPath)
+        ]);
+
+        if (!xmlRes.ok || !xslRes.ok) {
+            throw new Error(`HTTP Error -> XML: ${xmlRes.status}, XSL: ${xslRes.status}`);
+        }
+
+        const [xmlText, xslText] = await Promise.all([
+            xmlRes.text(),
+            xslRes.text()
+        ]);
 
         const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(await res.text(), "application/xml");
-        const mascotes = xmlDoc.querySelectorAll("mascota");
+        const xmlDoc = parser.parseFromString(xmlText, "application/xml");
+        const xslDoc = parser.parseFromString(xslText, "application/xml");
 
-        mascotes.forEach((m) => {
-            const id = m.getAttribute("id-mascota") || "";
-            if (id.startsWith("adopted-")) return;
-            const sexe = m.getAttribute("sexe");
-            const nom = m.querySelector("nom-mascota")?.textContent || "";
-            const foto = m.querySelector("foto-mascota")?.textContent || "";
-            const pes = m.querySelector("pes-mascota")?.textContent || "";
-            const color = m.querySelector("color-mascota")?.textContent || "";
-            const birthDate = m.querySelector("data-naixement")?.textContent || "2026";
+        // Comprobar errores de parseo XML/XSL
+        const xmlErr = xmlDoc.querySelector("parsererror");
+        const xslErr = xslDoc.querySelector("parsererror");
+        if (xmlErr) throw new Error("Error en mascotes.xml: " + xmlErr.textContent);
+        if (xslErr) throw new Error("Error en mascotes.xsl: " + xslErr.textContent);
 
-            const speciesCode = foto.includes("_cat") ? "cat" : "dog";
-            const age = currentYear - parseInt(birthDate.slice(0, 4), 10);
-            const ageGroup = age >= 7 ? "senior" : age === 0 ? "young" : "adult";
+        const xsltProcessor = new XSLTProcessor();
+        xsltProcessor.importStylesheet(xslDoc);
+        xsltProcessor.setParameter(null, "lang", lang);
+        xsltProcessor.setParameter(null, "imgPrefix", imgPrefix);
+        xsltProcessor.setParameter(null, "currentYear", "2026");
+        xsltProcessor.setParameter(null, "mode", "adopt");
 
-            const ageText = age === 0 ? labels.under1 : age === 1 ? `1 ${labels.year1.split(" ")[1] || "year"}` : `${age} ${labels.years}`;
+        const resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 
-            const article = document.createElement("article");
-            article.className = "animal-card";
-            article.id = id;
-            article.dataset.species = speciesCode;
-            article.dataset.age = ageGroup;
+        if (!resultFragment) {
+            throw new Error("transformToFragment devolvió null. Revisa la sintaxis de mascotes.xsl.");
+        }
 
-            article.innerHTML = `
-                <img src="${imgPrefix}${foto}" alt="${nom}" class="animal-image">
-                <h3>${nom}</h3>
-                <ul>
-                    <li><strong>${labels.species}: </strong>${speciesCode === "cat" ? labels.cat : labels.dog}</li>
-                    <li><strong>${labels.sex}: </strong>${sexe === "mascle" ? labels.male : labels.female}</li>
-                    <li><strong>${labels.age}: </strong>${ageText}</li>
-                    <li><strong>${labels.weight}: </strong>${pes} kg</li>
-                    <li><strong>${labels.color}: </strong>${color}</li>
-                </ul>
-                <a href="adoption-questionnaire.html?animal=${encodeURIComponent(nom)}" class="cta-button">${labels.ask} ${nom}</a>
-            `;
-
-            container.appendChild(article);
-        });
+        container.innerHTML = "";
+        container.appendChild(resultFragment);
     } catch (error) {
-        console.error("Error cargando mascotas:", error);
+        console.error("Error aplicando transformación XSLT:", error);
+        container.innerHTML = `<p style="color: #b00020; padding: 1rem;">Error cargando mascotas: ${error.message}</p>`;
     }
 
     if (filterSelect) {
