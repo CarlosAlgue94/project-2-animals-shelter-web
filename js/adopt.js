@@ -104,7 +104,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             const coatText = cabell === "curt" ? labels.short : cabell === "llarg" ? labels.long : labels.curly;
             const sexText = m.getAttribute("sexe") === "mascle" ? labels.male : labels.female;
 
-            // 1. Vacunas
             const vacunes = Array.from(m.querySelectorAll("vacuna"));
             const vacunesHTML = vacunes.length > 0
                 ? `<ul class="vet-entries-list">${vacunes.map((v) => {
@@ -114,13 +113,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                     const dataProp = v.querySelector("data-propera-administracio")?.textContent.trim();
                     return `<li>
                         <strong>${nomVac}</strong>${lab ? ` (${lab})` : ""} — ${dataAnt}
-                        ${dataProp ? `<br><em>${labels.nextDose}: ${dataProp}</em>` : ""}
+                        ${dataProp ? `<br><small><strong>${labels.nextDose}:</strong> ${dataProp}</small>` : ""}
                     </li>`;
                 }).join("")}</ul>`
                 : `<p class="vet-empty">${labels.noVaccines}</p>`;
 
-            // 2. Visitas veterinarias
-            const visites = Array.from(m.querySelectorAll("visita"));
+           const visites = Array.from(m.querySelectorAll("visita"));
             const visitesHTML = visites.map((vis) => {
                 const dataVis = vis.querySelector("data-visita").textContent.trim();
                 const motiu = translate(vis.querySelector("motiu-consulta").textContent);
@@ -128,9 +126,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const tract = translate(vis.querySelector("tractament").textContent);
                 const alta = vis.querySelector("data-alta").textContent.trim();
                 return `<li>
-                    <strong>${dataVis}: </strong>${motiu}<br>
+                    <strong>${dataVis}:</strong> ${motiu}<br>
                     <span>${diag}</span> — <em>${tract}</em>
-                    ${alta !== "-" ? `<br><small>${labels.discharged}: ${alta}</small>` : ""}
+                    ${alta !== "-" ? `<br><small><strong>${labels.discharged}:</strong> ${alta}</small>` : ""}
                 </li>`;
             }).join("");
 

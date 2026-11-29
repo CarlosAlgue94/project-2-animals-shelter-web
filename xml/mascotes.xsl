@@ -371,14 +371,16 @@
             — <xsl:value-of select="data-anterior-administracio"/>
             <xsl:if test="data-propera-administracio">
                 <br/>
-                <em>
-                    <xsl:choose>
-                        <xsl:when test="$lang = 'ca'">Pròxima dosi: </xsl:when>
-                        <xsl:when test="$lang = 'es'">Próxima dosis: </xsl:when>
-                        <xsl:otherwise>Next dose: </xsl:otherwise>
-                    </xsl:choose>
+                <small>
+                    <strong>
+                        <xsl:choose>
+                            <xsl:when test="$lang = 'ca'">Pròxima dosi: </xsl:when>
+                            <xsl:when test="$lang = 'es'">Próxima dosis: </xsl:when>
+                            <xsl:otherwise>Next dose: </xsl:otherwise>
+                        </xsl:choose>
+                    </strong>
                     <xsl:value-of select="data-propera-administracio"/>
-                </em>
+                </small>
             </xsl:if>
         </li>
     </xsl:template>
@@ -403,11 +405,13 @@
             <xsl:if test="data-alta != '-'">
                 <br/>
                 <small>
-                    <xsl:choose>
-                        <xsl:when test="$lang = 'ca'">Alta: </xsl:when>
-                        <xsl:when test="$lang = 'es'">Alta: </xsl:when>
-                        <xsl:otherwise>Discharged: </xsl:otherwise>
-                    </xsl:choose>
+                    <strong>
+                        <xsl:choose>
+                            <xsl:when test="$lang = 'ca'">Alta: </xsl:when>
+                            <xsl:when test="$lang = 'es'">Alta: </xsl:when>
+                            <xsl:otherwise>Discharged: </xsl:otherwise>
+                        </xsl:choose>
+                    </strong>
                     <xsl:value-of select="data-alta"/>
                 </small>
             </xsl:if>
