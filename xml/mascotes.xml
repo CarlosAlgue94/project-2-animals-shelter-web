@@ -142,7 +142,7 @@
     </visites-mascota>
   </mascota>
 
-  <mascota id-mascota="m103" sexe="femella" tipus-de-cabell="curt">
+  <mascota id-mascota="m103" sexe="femella" tipus-de-cabell="llarg">
     <xip-mascota>981098103334455</xip-mascota>
     <data-naixement>2022-06-18</data-naixement>
     <te-pedigri>false</te-pedigri>
@@ -178,7 +178,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="m104" sexe="mascle" tipus-de-cabell="arrissat">
+  <mascota id-mascota="m104" sexe="mascle" tipus-de-cabell="curt">
     <xip-mascota>981098104445566</xip-mascota>
     <data-naixement>2019-11-03</data-naixement>
     <te-pedigri>true</te-pedigri>
@@ -213,7 +213,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="m105" sexe="femella" tipus-de-cabell="llarg">
+  <mascota id-mascota="m105" sexe="femella" tipus-de-cabell="curt">
     <xip-mascota>981098105556677</xip-mascota>
     <data-naixement>2024-02-12</data-naixement>
     <te-pedigri>false</te-pedigri>
@@ -250,7 +250,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="m106" sexe="mascle" tipus-de-cabell="curt">
+  <mascota id-mascota="m106" sexe="mascle" tipus-de-cabell="llarg">
     <xip-mascota>981098106667788</xip-mascota>
     <data-naixement>2021-08-25</data-naixement>
     <te-pedigri>false</te-pedigri>
@@ -448,7 +448,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="m112" sexe="femella" tipus-de-cabell="llarg">
+  <mascota id-mascota="m112" sexe="femella" tipus-de-cabell="curt">
     <xip-mascota>981098112223344</xip-mascota>
     <data-naixement>2026-05-16</data-naixement>
     <te-pedigri>false</te-pedigri>
@@ -550,7 +550,7 @@
     </propietari-mascota>
   </mascota>
 
-  <mascota id-mascota="adopted-3" sexe="mascle" tipus-de-cabell="arrissat">
+  <mascota id-mascota="adopted-3" sexe="mascle" tipus-de-cabell="llarg">
     <xip-mascota>981098199000003</xip-mascota>
     <data-naixement>2025-11-10</data-naixement>
     <te-pedigri>false</te-pedigri>
