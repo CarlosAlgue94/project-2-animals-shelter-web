@@ -73,6 +73,16 @@ header {
     line-height: 1.15;
     color: var(--color-bg);
     letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.header-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 #nav-container {
@@ -192,7 +202,8 @@ main > section > a[href*="volunteer"]:hover {
 }
 
 .hero-card {
-    background-color: var(--color-surface);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
     border: 2px solid var(--color-highlight);
     border-radius: var(--radius);
     overflow: hidden;
@@ -213,13 +224,14 @@ main > section > a[href*="volunteer"]:hover {
 
 .hero-content h2 {
     font-family: var(--font-display);
-    color: var(--color-secondary);
+    color: var(--color-bg);
     font-size: 2.4rem;
     margin-bottom: 0.65rem;
     line-height: 1.15;
 }
 
 .hero-content p {
+    color: var(--color-text);
     margin-bottom: 1.25rem;
 }
 
@@ -288,7 +300,8 @@ main > section > a[href*="volunteer"]:hover {
 
 .animal-card,
 #before-after-stories-container article {
-    background-color: var(--color-surface);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
     border: 2px solid var(--color-highlight);
     border-radius: var(--radius);
     overflow: hidden;
@@ -317,7 +330,7 @@ main > section > a[href*="volunteer"]:hover {
 .animal-card h3,
 #before-after-stories-container article h3 {
     font-family: var(--font-display);
-    color: var(--color-secondary);
+    color: var(--color-bg);
     font-size: 2rem;
     padding: 0.9rem 1.25rem 0.35rem 1.25rem;
     line-height: 1.15;
@@ -331,10 +344,11 @@ main > section > a[href*="volunteer"]:hover {
 }
 
 .animal-card li {
+    color: var(--color-text);
     font-size: 0.95rem;
     font-weight: 700;
     padding: 0.3rem 0;
-    border-bottom: 1px solid rgba(110, 93, 79, 0.18);
+    border-bottom: 1px solid rgba(37, 33, 30, 0.2);
 }
 
 .animal-card .cta-button {
@@ -343,6 +357,7 @@ main > section > a[href*="volunteer"]:hover {
 }
 
 #before-after-stories-container article p {
+    color: var(--color-text);
     padding: 0 1.25rem;
     font-size: 0.98rem;
     font-style: italic;
@@ -440,7 +455,8 @@ form button[type="submit"]:hover {
 
 #upcoming-events article,
 #past-events article {
-    background-color: var(--color-surface);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
     border: 2px solid var(--color-highlight);
     border-radius: var(--radius);
     padding: 1.5rem;
@@ -457,18 +473,32 @@ form button[type="submit"]:hover {
 
 #upcoming-events article h3,
 #past-events article h3 {
-    color: var(--color-highlight);
+    color: var(--color-bg);
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
 }
 
+#upcoming-events article p,
+#past-events article p {
+    color: var(--color-text);
+}
+
 #mission-values-vision {
-    background-color: var(--color-surface);
+    background-color: var(--color-secondary);
+    color: var(--color-text);
     border: 2px solid var(--color-highlight);
     border-left: 5px solid var(--color-highlight);
     border-radius: var(--radius);
     padding: 1.5rem 1.75rem;
     box-shadow: var(--shadow);
+}
+
+#mission-values-vision h2 {
+    color: var(--color-bg);
+}
+
+#mission-values-vision p {
+    color: var(--color-text);
 }
 
 form,
@@ -573,8 +603,8 @@ footer .cta-button:hover {
 
 .vet-record-details {
     margin: 0.25rem 1.5rem 1.25rem;
-    border-top: 1px solid rgba(45, 42, 38, 0.15);
-    border-bottom: 1px solid rgba(45, 42, 38, 0.15);
+    border-top: 1px solid rgba(37, 33, 30, 0.2);
+    border-bottom: 1px solid rgba(37, 33, 30, 0.2);
 }
 
 .vet-record-details summary {
@@ -582,7 +612,7 @@ footer .cta-button:hover {
     font-family: var(--font-body);
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--color-highlight);
+    color: var(--color-bg);
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -604,7 +634,7 @@ footer .cta-button:hover {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B7B58' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F4EF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -640,16 +670,17 @@ footer .cta-button:hover {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--color-highlight);
+    color: var(--color-bg);
     margin: 0.85rem 0 0.35rem;
     padding-top: 0.65rem;
-    border-top: 1px dashed rgba(45, 42, 38, 0.15);
+    border-top: 1px dashed rgba(37, 33, 30, 0.2);
 }
 
 .animal-card .vet-entries-list li {
     padding: 0.45rem 0.65rem;
     margin-bottom: 0.45rem;
     background-color: var(--color-bg);
+    color: var(--color-text);
     border-left: 3px solid var(--color-highlight);
     border-radius: 0 6px 6px 0;
     font-size: 0.88rem;
@@ -662,7 +693,7 @@ footer .cta-button:hover {
 .vet-empty {
     font-size: 0.88rem;
     font-style: italic;
-    opacity: 0.75;
+    opacity: 0.85;
     margin: 0.2rem 0;
 }
 
@@ -739,6 +770,7 @@ footer .cta-button:hover {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 14px;
+    border: 2px solid var(--color-highlight);
     flex-shrink: 0;
 }
 
@@ -753,4 +785,17 @@ footer .cta-button:hover {
         height: 240px;
         aspect-ratio: auto;
     }
+}
+
+#header-title,
+.hero-content h2,
+.animal-card h3,
+#before-after-stories-container article h3,
+#mission-values-vision h2,
+#upcoming-events article h3,
+#past-events article h3,
+.vet-record-details summary,
+.vet-record-content h4 {
+    color: var(--color-bg);
+    text-shadow: 0 1px 2px rgba(37, 33, 30, 0.35);
 }
